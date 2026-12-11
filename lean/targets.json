@@ -24,6 +24,30 @@
           "value": "本题考察，当简单随机游走的特征值连同重数全部相同时，带噪声投票的局部观测能否区分每一对满足条件的有根图。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness and an edge give all vertices positive degree. The graph hypotheses exclude stars and the parameter interval excludes its endpoints. The empty prefix at horizon zero has no bearing on either limit.",
+        "correspondence": {
+          "conclusion": "For each admissible pair and each common noise value, a family of sets of root prefixes has acceptance probability approaching one on the first graph and zero on the second.",
+          "correspondence": "The paper’s first output set pulls back to acceptance, and the second output set supplies a disjoint success event on the second graph. Conversely an acceptance indicator yields disjoint output sets, and the sum of the two marginal errors bounds joint failure.",
+          "definitions": "The walk matrix records uniform transitions to neighboring vertices. A star is a complete bipartite graph with one part of size one. The probability of acceptance is the sum of the probabilities of full opinion paths with accepted root prefixes.",
+          "hypotheses": "Both graphs are finite, simple and connected and have an edge. Both underlying graphs are nonstars. There is no graph isomorphism taking the first root to the second. The walk characteristic polynomials are equal and the two runs use the same noise in the open unit interval.",
+          "reviewer": "site-review-M9p2fbFBD5V6I5s1aafOAxyAdGMeodEpfUk2kUtDxvc",
+          "scope": "The target covers the explicitly asked cospectral subquestion. The Section Seven opening supplies the rooted meaning of non-isomorphism. Its subsection on return times identifies the simple random walk and highlights global eigenvalue multiplicities.",
+          "source_statement": "Page thirty-four of the second arXiv version states the cospectral question at the end of the third subsection of Section Seven. The opening of Section Seven gives the finite rooted context and Section One defines the model and distinguishability."
+        },
+        "dependencies": "Section One supplies the model and the joint success criterion. Section Seven supplies the finite rooted setting and original question. Mathlib supplies finite graphs, characteristic polynomials, finite products and sums, and limits.",
+        "domains": "Finite index types represent both finite vertex sets with a root of each type. A path at a finite horizon assigns Boolean opinions to every vertex from time zero through that horizon.",
+        "evidence": {
+          "audit_sha256": "860b6f23a93ce220d2dd360447b063ae3e789aaf4688a0f608a4bb9d096ecfa2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "587b6433f4400727ce59439535aa9106c8fa99adddbdb9bf3cb67dd98b8869ab"
+        },
+        "nonvacuity": "The complete bipartite graphs with parts of sizes two and five, and three and four, have different degree multisets. Both satisfy the graph conditions at any roots and their walk matrices each have eigenvalues one and minus one once and zero five times.",
+        "preparer": "site-publication-045a2c3073819bbc38b616440b360de1ad202d1b",
+        "reviewer": "site-review-M9p2fbFBD5V6I5s1aafOAxyAdGMeodEpfUk2kUtDxvc",
+        "source_sha256": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89",
+        "target_digest": "2e432f8094713552e5a18435bf56e5b899d490e34faa2fd8176408b047106cd1"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "045a2c3073819bbc38b616440b360de1ad202d1b",
         "sha256": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e432f8094713552e5a18435bf56e5b899d490e34faa2fd8176408b047106cd1"
     }
   }
