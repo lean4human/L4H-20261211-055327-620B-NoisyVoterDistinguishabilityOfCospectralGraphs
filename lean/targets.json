@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055327-620B-NoisyVoterDistinguishabilityOfCospectralGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(G_1,u_1)$ and $(G_2,u_2)$ be non-isomorphic finite connected rooted simple graphs, each with at least one edge. Neither underlying graph is a star. Assume their simple random walk transition matrices have the same eigenvalues, counted with algebraic multiplicity.\n\nFor every common noise parameter $\\varepsilon\\in(0,1)$, can the two graphs be distinguished from the sequences of discrete-time noisy voter opinions at $u_1$ and $u_2$? Equivalently, for the laws $\\mathbb P_1$ and $\\mathbb P_2$ on the two graphs, does there exist a sequence of sets $A_t\\subseteq\\{0,1\\}^t$ such that\n$$\n\\lim_{t\\to\\infty}\\mathbb P_1\\bigl((X^{(1)}_s(u_1))_{s=1}^t\\in A_t\\bigr)=1,\\qquad\n\\lim_{t\\to\\infty}\\mathbb P_2\\bigl((X^{(2)}_s(u_2))_{s=1}^t\\in A_t\\bigr)=0?\n$$",
+          "title": "Can the noisy voter model distinguish cospectral graphs?",
+          "value": "This question asks whether local noisy voter observations separate every admissible pair even when their simple random walks have the same spectrum with multiplicities."
+        },
+        "zh": {
+          "statement": "设 $(G_1,u_1)$ 和 $(G_2,u_2)$ 是互不同构的有限连通有根简单图，每张图至少有一条边，且两张底图均非星图。假设两图的简单随机游走转移矩阵的特征值按代数重数计完全相同。\n\n对每个共同的噪声参数 $\\varepsilon\\in(0,1)$，能否仅用在 $u_1$ 和 $u_2$ 处观察到的离散时间带噪声投票意见序列区分两图？等价地，记两张图上的概率律为 $\\mathbb P_1$ 和 $\\mathbb P_2$，问是否存在一列判定集合 $A_t\\subseteq\\{0,1\\}^t$，使得\n$$\n\\lim_{t\\to\\infty}\\mathbb P_1\\bigl((X^{(1)}_s(u_1))_{s=1}^t\\in A_t\\bigr)=1,\\qquad\n\\lim_{t\\to\\infty}\\mathbb P_2\\bigl((X^{(2)}_s(u_2))_{s=1}^t\\in A_t\\bigr)=0?\n$$",
+          "title": "带噪声投票模型能否区分同谱图？",
+          "value": "本题考察，当简单随机游走的特征值连同重数全部相同时，带噪声投票的局部观测能否区分每一对满足条件的有根图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Hagai Helman Tov",
+          "Maksim Zhukovskii"
+        ],
+        "locator": "Final question of the third subsection of Section Seven on page thirty-four of the second arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Helman Tov and Zhukovskii pose the question. Their preceding example of two rooted trees with matching random walk return-time distributions comes from Benjamini, Kozma, Lovász, Romik and Tardos.",
+        "revision": "045a2c3073819bbc38b616440b360de1ad202d1b",
+        "sha256": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89"
+      },
+      "state": "preparing",
+      "target_digest": "2e432f8094713552e5a18435bf56e5b899d490e34faa2fd8176408b047106cd1"
+    }
+  }
 }
