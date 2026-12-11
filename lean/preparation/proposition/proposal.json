@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(G_1,u_1)$ and $(G_2,u_2)$ be non-isomorphic finite connected rooted simple graphs, each with at least one edge.",
+      "id": "finite-connected-rooted-domain",
+      "lean_fragment": "    ∀ (n m : ℕ) (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m))\n      (u : Fin n) (v : Fin m) (ε : ℝ),\n      G.Connected → H.Connected →\n      (∀ x : Fin n, ∃ y : Fin n, G.Adj x y) →\n      (∀ x : Fin m, ∃ y : Fin m, H.Adj x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rooted isomorphism is a graph isomorphism taking $u_1$ to $u_2$. A star is a complete bipartite graph $K_{1,k}$ with $k\\ge 1$.",
+      "id": "rooted-nonisomorphism-and-exclusion-of-stars",
+      "lean_fragment": "      (¬ isStar G) → (¬ isStar H) →\n      (¬ ∃ f : SimpleGraph.Iso G H, f u = v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rooted isomorphism is a graph isomorphism taking $u_1$ to $u_2$. A star is a complete bipartite graph $K_{1,k}$ with $k\\ge 1$. For $j\\in\\{1,2\\}$, the transition matrix of the simple random walk on $G_j$ is given by\n$$\nP_j(x,y)=\\frac{\\mathbf{1}\\{x\\sim_{G_j}y\\}}{\\deg_{G_j}(x)}.\n$$\nThe degree denominators are positive by connectivity and the presence of an edge. Equality of the eigenvalues with their multiplicities is equality of the characteristic polynomials of $P_1$ and $P_2$.",
+      "id": "random-walk-cospectrality-with-multiplicities",
+      "lean_fragment": "    let degree {n : ℕ} (G : SimpleGraph (Fin n)) (x : Fin n) : ℕ :=\n      (Finset.univ.filter (fun y : Fin n => G.Adj x y)).card\n    let walkMatrix {n : ℕ} (G : SimpleGraph (Fin n)) :\n        Matrix (Fin n) (Fin n) ℚ :=\n      fun x y => if G.Adj x y then 1 / (degree G x : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At time zero the opinions $X^{(j)}_0(x)$ are independent fair bits. At each positive integer time, all vertices update simultaneously. Each vertex independently refreshes to a new fair bit with probability $\\varepsilon$. With probability $1-\\varepsilon$, it chooses a uniformly random neighbor and copies that neighbor's opinion from the preceding time. The initial bits, refresh decisions, fresh bits and neighbor choices are mutually independent across their indices.",
+      "id": "synchronous-noisy-voter-path-law",
+      "lean_fragment": "      Finset.univ.sum (fun path : Fin (t + 1) → Fin n → Bool =>\n        if (fun k : Fin t => path k.succ u) ∈ accepted then\n          (1 / 2 : ℝ) ^ n *\n            Finset.univ.prod (fun k : Fin t =>\n              Finset.univ.prod (fun x : Fin n =>\n                let copies := Finset.univ.sum (fun y : Fin n =>\n                  if G.Adj x y ∧ path k.castSucc y = path k.succ x then (1 : ℝ) else 0)\n                ε / 2 + (1 - ε) * (copies / (degree G x : ℝ))))\n        else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The decision set $A_t$ can depend on the graph pair, the roots and the common noise parameter. The test uses only the first $t$ positive-time opinions at the observed root.",
+      "id": "shared-noise-and-root-observation-prefix",
+      "lean_fragment": "    let observationMass {n : ℕ} (G : SimpleGraph (Fin n))\n        (u : Fin n) (ε : ℝ) (t : ℕ) (accepted : Finset (Fin t → Bool)) : ℝ :=\n      Finset.univ.sum (fun path : Fin (t + 1) → Fin n → Bool =>\n        if (fun k : Fin t => path k.succ u) ∈ accepted then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every common noise parameter $\\varepsilon\\in(0,1)$, can the two graphs be distinguished from the sequences of discrete-time noisy voter opinions at $u_1$ and $u_2$? Equivalently, for the laws $\\mathbb P_1$ and $\\mathbb P_2$ on the two graphs, does there exist a sequence of sets $A_t\\subseteq\\{0,1\\}^t$ such that\n$$\n\\lim_{t\\to\\infty}\\mathbb P_1\\bigl((X^{(1)}_s(u_1))_{s=1}^t\\in A_t\\bigr)=1,\\qquad\n\\lim_{t\\to\\infty}\\mathbb P_2\\bigl((X^{(2)}_s(u_2))_{s=1}^t\\in A_t\\bigr)=0?\n$$",
+      "id": "asymptotically-reliable-distinguishability",
+      "lean_fragment": "      Matrix.charpoly (walkMatrix G) = Matrix.charpoly (walkMatrix H) →\n      0 < ε → ε < 1 →\n      ∃ accepted : (t : ℕ) → Finset (Fin t → Bool),\n        Filter.Tendsto (fun t => observationMass G u ε t (accepted t))\n          Filter.atTop (nhds 1) ∧\n        Filter.Tendsto (fun t => observationMass H v ε t (accepted t))\n          Filter.atTop (nhds 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-045a2c3073819bbc38b616440b360de1ad202d1b",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the authors’ cospectrality question using acceptance sets on finite observation strings. The sets may depend on the rooted graph pair and its common noise value strictly between zero and one. Their probabilities come from independent initial opinions and synchronous updates.",
+      "credit": "Itai Benjamini, Hagai Helman Tov and Maksim Zhukovskii pose this question at the end of the third subsection of Section Seven, on page thirty-four of the second arXiv version. The preceding example of trees with identical root return-time laws comes from Benjamini, Kozma, Lovász, Romik and Tardos.",
+      "motivation": "Return times of a simple random walk can agree at two roots even when global eigenvalue multiplicities differ. The authors ask whether noisy voter observations at the roots can distinguish every eligible pair when the entire random walk spectra agree with multiplicities.",
+      "statement": "Let $(G_1,u_1)$ and $(G_2,u_2)$ be non-isomorphic finite connected rooted simple graphs, each with at least one edge. Neither underlying graph is a star. Assume their simple random walk transition matrices have the same eigenvalues, counted with algebraic multiplicity.\n\nFor every common noise parameter $\\varepsilon\\in(0,1)$, can the two graphs be distinguished from the sequences of discrete-time noisy voter opinions at $u_1$ and $u_2$? Equivalently, for the laws $\\mathbb P_1$ and $\\mathbb P_2$ on the two graphs, does there exist a sequence of sets $A_t\\subseteq\\{0,1\\}^t$ such that\n$$\n\\lim_{t\\to\\infty}\\mathbb P_1\\bigl((X^{(1)}_s(u_1))_{s=1}^t\\in A_t\\bigr)=1,\\qquad\n\\lim_{t\\to\\infty}\\mathbb P_2\\bigl((X^{(2)}_s(u_2))_{s=1}^t\\in A_t\\bigr)=0?\n$$",
+      "title": "Can the noisy voter model distinguish cospectral graphs?"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限根观测序列上的判定集合表述原作者的同谱图问题。对每对符合条件的有根图及每个严格介于零和一之间的共同噪声值，命题要求存在一列判定集合，并以独立初始意见及同步更新计算接受概率。",
+      "credit": "Itai Benjamini、Hagai Helman Tov 和 Maksim Zhukovskii 在预印本第二版第三十四页第七节第三小节末句提出此问。前文根返回时间同分布的树例归功于 Benjamini、Kozma、Lovász、Romik 和 Tardos。",
+      "motivation": "简单随机游走在两根处的返回时间可以同分布，即使两图全局谱的特征值重数有差别。原作者进一步问，若两图的游走谱连同重数完全相同，根处的带噪声投票观测能否区分每一对符合条件的有根图。",
+      "statement": "设 $(G_1,u_1)$ 和 $(G_2,u_2)$ 是互不同构的有限连通有根简单图，每张图至少有一条边，且两张底图均非星图。假设两图的简单随机游走转移矩阵的特征值按代数重数计完全相同。\n\n对每个共同的噪声参数 $\\varepsilon\\in(0,1)$，能否仅用在 $u_1$ 和 $u_2$ 处观察到的离散时间带噪声投票意见序列区分两图？等价地，记两张图上的概率律为 $\\mathbb P_1$ 和 $\\mathbb P_2$，问是否存在一列判定集合 $A_t\\subseteq\\{0,1\\}^t$，使得\n$$\n\\lim_{t\\to\\infty}\\mathbb P_1\\bigl((X^{(1)}_s(u_1))_{s=1}^t\\in A_t\\bigr)=1,\\qquad\n\\lim_{t\\to\\infty}\\mathbb P_2\\bigl((X^{(2)}_s(u_2))_{s=1}^t\\in A_t\\bigr)=0?\n$$",
+      "title": "带噪声投票模型能否区分同谱图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055327-620B-NoisyVoterDistinguishabilityOfCospectralGraphs",
+  "review_scope": {
+    "boundary_cases": "Connectedness and an edge give all vertices positive degree. The graph hypotheses exclude stars and the parameter interval excludes its endpoints. The empty prefix at horizon zero has no bearing on either limit.",
+    "correspondence": {
+      "conclusion": "For each admissible pair and each common noise value, a family of sets of root prefixes has acceptance probability approaching one on the first graph and zero on the second.",
+      "correspondence": "The paper’s first output set pulls back to acceptance, and the second output set supplies a disjoint success event on the second graph. Conversely an acceptance indicator yields disjoint output sets, and the sum of the two marginal errors bounds joint failure.",
+      "definitions": "The walk matrix records uniform transitions to neighboring vertices. A star is a complete bipartite graph with one part of size one. The probability of acceptance is the sum of the probabilities of full opinion paths with accepted root prefixes.",
+      "hypotheses": "Both graphs are finite, simple and connected and have an edge. Both underlying graphs are nonstars. There is no graph isomorphism taking the first root to the second. The walk characteristic polynomials are equal and the two runs use the same noise in the open unit interval.",
+      "reviewer": "site-review-M9p2fbFBD5V6I5s1aafOAxyAdGMeodEpfUk2kUtDxvc",
+      "scope": "The target covers the explicitly asked cospectral subquestion. The Section Seven opening supplies the rooted meaning of non-isomorphism. Its subsection on return times identifies the simple random walk and highlights global eigenvalue multiplicities.",
+      "source_statement": "Page thirty-four of the second arXiv version states the cospectral question at the end of the third subsection of Section Seven. The opening of Section Seven gives the finite rooted context and Section One defines the model and distinguishability."
+    },
+    "dependencies": "Section One supplies the model and the joint success criterion. Section Seven supplies the finite rooted setting and original question. Mathlib supplies finite graphs, characteristic polynomials, finite products and sums, and limits.",
+    "domains": "Finite index types represent both finite vertex sets with a root of each type. A path at a finite horizon assigns Boolean opinions to every vertex from time zero through that horizon.",
+    "nonvacuity": "The complete bipartite graphs with parts of sizes two and five, and three and four, have different degree multisets. Both satisfy the graph conditions at any roots and their walk matrices each have eigenvalues one and minus one once and zero five times.",
+    "preparer": "site-publication-045a2c3073819bbc38b616440b360de1ad202d1b",
+    "reviewer": "site-review-M9p2fbFBD5V6I5s1aafOAxyAdGMeodEpfUk2kUtDxvc",
+    "source_sha256": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89",
+    "target_digest": "2e432f8094713552e5a18435bf56e5b899d490e34faa2fd8176408b047106cd1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Hagai Helman Tov",
+      "Maksim Zhukovskii"
+    ],
+    "locator": "Final question of the third subsection of Section Seven on page thirty-four of the second arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Helman Tov and Zhukovskii pose the question. Their preceding example of two rooted trees with matching random walk return-time distributions comes from Benjamini, Kozma, Lovász, Romik and Tardos.",
+    "revision": "045a2c3073819bbc38b616440b360de1ad202d1b",
+    "sha256": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89"
+  },
+  "source_digest": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89",
+  "sources": {
+    "README.md": {
+      "sha256": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let degree {n : ℕ} (G : SimpleGraph (Fin n)) (x : Fin n) : ℕ :=\n      (Finset.univ.filter (fun y : Fin n => G.Adj x y)).card\n    let walkMatrix {n : ℕ} (G : SimpleGraph (Fin n)) :\n        Matrix (Fin n) (Fin n) ℚ :=\n      fun x y => if G.Adj x y then 1 / (degree G x : ℚ) else 0\n    let isStar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n      ∃ c : Fin n, ∀ x y : Fin n, G.Adj x y ↔ x ≠ y ∧ (x = c ∨ y = c)\n    let observationMass {n : ℕ} (G : SimpleGraph (Fin n))\n        (u : Fin n) (ε : ℝ) (t : ℕ) (accepted : Finset (Fin t → Bool)) : ℝ :=\n      Finset.univ.sum (fun path : Fin (t + 1) → Fin n → Bool =>\n        if (fun k : Fin t => path k.succ u) ∈ accepted then\n          (1 / 2 : ℝ) ^ n *\n            Finset.univ.prod (fun k : Fin t =>\n              Finset.univ.prod (fun x : Fin n =>\n                let copies := Finset.univ.sum (fun y : Fin n =>\n                  if G.Adj x y ∧ path k.castSucc y = path k.succ x then (1 : ℝ) else 0)\n                ε / 2 + (1 - ε) * (copies / (degree G x : ℝ))))\n        else 0)\n    ∀ (n m : ℕ) (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m))\n      (u : Fin n) (v : Fin m) (ε : ℝ),\n      G.Connected → H.Connected →\n      (∀ x : Fin n, ∃ y : Fin n, G.Adj x y) →\n      (∀ x : Fin m, ∃ y : Fin m, H.Adj x y) →\n      (¬ isStar G) → (¬ isStar H) →\n      (¬ ∃ f : SimpleGraph.Iso G H, f u = v) →\n      Matrix.charpoly (walkMatrix G) = Matrix.charpoly (walkMatrix H) →\n      0 < ε → ε < 1 →\n      ∃ accepted : (t : ℕ) → Finset (Fin t → Bool),\n        Filter.Tendsto (fun t => observationMass G u ε t (accepted t))\n          Filter.atTop (nhds 1) ∧\n        Filter.Tendsto (fun t => observationMass H v ε t (accepted t))\n          Filter.atTop (nhds 0)\n",
+    "state": "preparing",
+    "target_digest": "2e432f8094713552e5a18435bf56e5b899d490e34faa2fd8176408b047106cd1"
+  },
+  "target_id": "proposition"
+}

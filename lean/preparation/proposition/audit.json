@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The roots exclude empty vertex sets. The all-vertices neighbor premise excludes the one-vertex graph.",
+      "clause": "finite-connected-rooted-domain",
+      "conclusion": "The sought detector compares the two designated roots of the two given graph instances.",
+      "definitions": "Finite index types represent finite vertex sets and SimpleGraph represents undirected loopless adjacency.",
+      "dependencies": "The walk matrix definition and the uniform copying rule both use the positive degree guaranteed by the domain.",
+      "hypotheses": "Connectedness together with the presence of an edge implies every vertex has a neighbor and, on a rooted graph, those neighbor conditions imply an edge.",
+      "nonvacuity": "Complete bipartite graphs with part sizes two and five, and three and four, provide connected examples with edges.",
+      "quantifiers": "Both finite graph sizes and simple graphs are universally quantified, followed by arbitrary roots of the respective vertex types.",
+      "scope_and_credit": "The finite rooted domain is drawn from page thirty-three of Benjamini, Helman Tov and Zhukovskii’s second arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-edge graph is a star with one leaf. The rooted domain with an edge excludes the singleton before the star test.",
+      "clause": "rooted-nonisomorphism-and-exclusion-of-stars",
+      "conclusion": "Both structural exclusions apply to the pair whose local laws the proposed detector must distinguish.",
+      "definitions": "The star predicate on lines eleven and twelve says an edge occurs exactly between a chosen center and every different vertex.",
+      "dependencies": "The star premise uses the locally defined predicate, and the rooted condition uses the action of a graph isomorphism on one vertex.",
+      "hypotheses": "Each underlying graph is separately required to be a nonstar, and the two rooted graphs must be non-isomorphic as rooted graphs.",
+      "nonvacuity": "Both complete bipartite examples have parts larger than one and distinct degree multisets, so the exclusions hold for any roots.",
+      "quantifiers": "For each pair of chosen roots, the premise rules out every graph isomorphism carrying the first root to the second.",
+      "scope_and_credit": "The original final sentence excludes stars. The opening of Section Seven establishes that non-isomorphism is of rooted graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both matrix polynomials are monic of degree equal to the graph order, so equality also implies the graph orders agree.",
+      "clause": "random-walk-cospectrality-with-multiplicities",
+      "conclusion": "The target asks for distinguishability under this global random walk spectral equality.",
+      "definitions": "The degree is the cardinality of the neighbor set. The matrix entry is its reciprocal for adjacent vertices and zero otherwise.",
+      "dependencies": "Rational entries embed into the reals, where the walk matrix is similar to symmetric degree-normalized adjacency on positive-degree graphs.",
+      "hypotheses": "Positive degrees make the rows probability distributions. Characteristic polynomial equality on line thirty-one encodes equal eigenvalues with algebraic multiplicity.",
+      "nonvacuity": "On the partwise constant vectors of a complete bipartite graph the walk exchanges the part values. It annihilates vectors of zero sum on each part.",
+      "quantifiers": "The matrix is formed for each graph at all ordered vertex pairs. A single equality compares their full characteristic polynomials.",
+      "scope_and_credit": "The third subsection of Section Seven discusses the simple random walk. Figure One has equal root return laws and different global multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At horizon zero the empty transition product is one, and the weighted paths consist of the initial opinions.",
+      "clause": "synchronous-noisy-voter-path-law",
+      "conclusion": "Summing these path weights over accepted root prefixes gives the marginal acceptance probability for the chosen graph.",
+      "definitions": "The initial mass is one half raised to the vertex count. Each transition adds half the noise probability to the copying probability times the fraction of neighbors with the proposed next bit.",
+      "dependencies": "The paper’s update equation uses the previous time and a uniform neighbor. Lean uses successive time slices to implement that transition.",
+      "hypotheses": "Initial bits are independent and fair. Synchronous next opinions are conditionally independent given the preceding full state because the update inputs are independent.",
+      "nonvacuity": "At an admissible noise each specified next bit has probability at least half the noise probability, so every finite root prefix has positive mass.",
+      "quantifiers": "For each finite horizon the sum ranges over all full Boolean paths. A path weight includes a factor for each time step and vertex.",
+      "scope_and_credit": "The initial distribution and update rule are taken from page two of the original authors’ second arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero initializes the path. Horizon zero gives the empty prefix and makes no difference to the large-horizon limit.",
+      "clause": "shared-noise-and-root-observation-prefix",
+      "conclusion": "For every horizon the acceptance set is a collection of Boolean strings of that length that applies to both graph laws.",
+      "definitions": "The projection reads the root at successor indices, so an observation sequence starts at time one and ends at the horizon.",
+      "dependencies": "The projection is specified by the successor index and the two limiting expressions use the same noise and same acceptance family.",
+      "hypotheses": "The shared noise lies in the open unit interval, and the test input consists of just the observed root prefix.",
+      "nonvacuity": "The admissible graph pair can use noise one half, and its root observation spaces are nonempty for each horizon.",
+      "quantifiers": "One common noise value follows the graph and root quantifiers. The acceptance family is existential and may depend on all of those choices.",
+      "scope_and_credit": "The discrete-time observation domain and noise range come from the model and test definition on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An arbitrary detector choice at horizon zero and arbitrary extension of the statistics outside binary strings preserve the limits.",
+      "clause": "asymptotically-reliable-distinguishability",
+      "conclusion": "The first acceptance probability tends to one and the second tends to zero. Each marginal error tends to zero and their sum bounds joint failure.",
+      "definitions": "Preimages of the paper’s first output sets on binary inputs give the acceptance sets. An acceptance indicator extends to the paper’s real input space.",
+      "dependencies": "Each marginal success probability bounds the joint success from above. A union bound controls joint failure by the sum of the two marginal errors.",
+      "hypotheses": "The paper’s disjoint output sets put second-graph successes in the rejection event. An acceptance indicator gives disjoint singleton outputs.",
+      "nonvacuity": "The admissible complete bipartite pair makes the implication substantive. The limiting errors express a reliability requirement for its detector.",
+      "quantifiers": "For each admissible pair and each common interior noise value there exists one family of acceptance sets indexed by natural horizons.",
+      "scope_and_credit": "This is the positive proposition asked on page thirty-four. The lag-two observation result for the two illustrated trees has different spectral hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "587b6433f4400727ce59439535aa9106c8fa99adddbdb9bf3cb67dd98b8869ab",
+  "repository": "lean4human/L4H-20261211-055327-620B-NoisyVoterDistinguishabilityOfCospectralGraphs",
+  "reviewer_operation": "site-review-M9p2fbFBD5V6I5s1aafOAxyAdGMeodEpfUk2kUtDxvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second arXiv version gives the cospectral question on page thirty-four, the finite rooted context on page thirty-three, and the noise range, synchronous model and joint success criterion on page two. The frozen target retains finite connected non-isomorphic rooted graphs, the exclusion of each underlying star and the spectral equality with multiplicities. Its finite path law implements the independent fair initial opinions and the synchronous transitions. It observes positive-time root prefixes and requires complementary acceptance limits for a single detector. Taking preimages of the first decision sets and using the union bound gives equivalence with the test in the paper. The fixed Trureturing declaration settles the independent variance question on page six.",
+  "source_digest": "2e836174417e5fe8878f887720ed7f1afa507d88662732bc974a08b968c3dd89",
+  "target_id": "proposition"
+}
